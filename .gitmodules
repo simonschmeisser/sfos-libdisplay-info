@@ -1,0 +1,3 @@
+[submodule "libdisplay-info"]
+	path = libdisplay-info
+	url = https://gitlab.freedesktop.org/emersion/libdisplay-info
