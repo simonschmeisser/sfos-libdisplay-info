@@ -11,10 +11,7 @@ Summary:        EDID and DisplayID library
 # test/data: CC-BY-4.0, MIT (see test/data/README.md).
 License:        MIT
 URL:            https://gitlab.freedesktop.org/emersion/libdisplay-info
-Source0:        %{url}/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz
-Source1:        %{url}/-/releases/%{version}/downloads/%{name}-%{version}.tar.xz.sig
-# 0FDE7BE0E88F5E48: emersion <contact@emersion.fr>
-Source2:        https://emersion.fr/.well-known/openpgpkey/hu/dj3498u4hyyarh35rkjfnghbjxug6b19#/gpgkey-0FDE7BE0E88F5E48.gpg
+Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  gcc
 BuildRequires:  gnupg2
@@ -41,8 +38,8 @@ developing applications that use %{name}.
 
 
 %prep
-%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
-%autosetup
+# %{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
+%autosetup -p1 -n %{name}-%{version}/%{name}
 
 
 %build
